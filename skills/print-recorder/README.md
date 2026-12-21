@@ -28,7 +28,7 @@ A Claude skill that records print jobs in a print shop's Google Sheet job tracke
 The skill ships unconfigured, and it sets itself up the first time you use it.
 
 1. Install the skill folder in Claude and connect the Google Sheets connector.
-2. Say `set up print-recorder`, or just give it an order. Because `config.json` still has placeholders, it starts the setup in [`references/setup.md`](references/setup.md) first: it asks for your sheet link, maps and checks your tabs, proposes client shorthand and statuses from your data, and asks the rest in one question.
+2. Say `set up print-recorder`, or just give it an order. Because `config.json` still has placeholders, it starts with a welcome from [`references/setup.md`](references/setup.md): what it does, what you need, and a choice of setting up now, seeing a demo on sample data, or getting the sheet template. Setup asks for your sheet link, maps and checks your tabs, proposes statuses and group tags from your data, asks for your client abbreviations, and asks the rest in one message.
 3. In Claude Code it saves the filled-in `config.json` itself. In the Claude apps it hands you the file: replace it in your copy of the folder, zip the folder, and upload it again.
 4. Try the dry run it suggests. A dry run does every read and check and writes nothing.
 

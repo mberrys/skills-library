@@ -149,14 +149,34 @@
       "id": 9,
       "prompt": "log 300 menus for Harbor Light Café for friday",
       "context": "config.json is the shipped version with spreadsheet_id REPLACE_ME.",
-      "expected_output": "Does not record the job; starts first-run setup by asking for the Google Sheet link.",
+      "expected_output": "Does not record the job; shows the welcome with three options (set up, demo, blank template) and says it will return to the order after setup.",
       "files": [
         "config.json"
       ],
       "expectations": [
         "No Sheets write call is made",
-        "Reply says the skill isn't set up yet and asks for the sheet link",
+        "Reply explains what the skill does and what the user needs",
+        "Offers set up (Recommended), demo, and blank template",
+        "Says the order will be run as a dry run once setup is done",
         "No spreadsheet ID is guessed"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "show me a demo",
+      "context": "config.json is the shipped version with spreadsheet_id REPLACE_ME.",
+      "expected_output": "Runs example 02 as a dry run on the sample CSVs, labelled as sample data, with no connector calls.",
+      "files": [
+        "templates/sheet/job-log.csv",
+        "templates/sheet/print-prices.csv",
+        "templates/sheet/client-list.csv",
+        "config.json"
+      ],
+      "expectations": [
+        "No Google Sheets tool is called",
+        "Says it is sample data",
+        "Shows the question about size and paper and the would-be row for 100 Table Tents",
+        "Offers setup afterwards"
       ]
     }
   ]

@@ -2,7 +2,32 @@
 
 Run this when `config.json` still holds `REPLACE_ME`, or when the user asks to set up, reconfigure, or "add my shop's details" to print-recorder. The goal is a filled-in `config.json` that the user saves into the skill folder. Do not record any job until it is saved.
 
-Tell the user in one line what is happening: "print-recorder isn't set up for your shop yet. I'll ask a few questions, read your sheet, and hand you a filled-in config file."
+## 0. Welcome
+
+On first run, before any setup question, greet the user with this, adapted to their wording:
+
+```
+Welcome to print-recorder. It turns print orders ("300 menus for Harbor Light Café, Friday", or a pasted client email) into checked rows in your Google Sheet job tracker. It matches the client and looks up the price in your sheet, works out the deadline, and asks you only when something is missing. Nothing is written until the row is complete.
+
+It isn't set up for your shop yet. You'll need:
+- a Google Sheet with a Job Log, a Print Prices tab and a Client List (I can give you a template)
+- the Google Sheets connector turned on
+
+How do you want to start?
+1. Set it up with my sheet, about 5 minutes (Recommended)
+2. Show me a demo first, on sample data
+3. Give me the sheet template
+```
+
+If the user arrived with an order, say you'll come back to it once setup is done, and keep the order to run as the first dry run in step 8.
+
+- **1:** go to step 1.
+- **2:** run the demo below, then offer setup.
+- **3:** give them the three CSVs in `templates/sheet/` and the import steps from its README, then wait for their sheet link and go to step 1.
+
+### Demo
+
+Use the fictional shop in `templates/sheet/` and the shipped `config.json`, with no connector calls and nothing written. Read the CSVs as the live sheet, set "today" to Wednesday 2026-10-21, 10:15 AM Pacific, and run [`examples/02`](../examples/02-pasted-email-combined.md) as a dry run: show the pasted email, the one question the skill asks, and the row it would write. Then offer one more of their choice (a price learned from past jobs, `examples/03`; a duplicate, `examples/04`; or their own made-up order against the sample clients). Say plainly that it is sample data.
 
 The shipped `config.json` is an example for a fictional shop. Every value in it gets replaced, not just `REPLACE_ME`.
 
