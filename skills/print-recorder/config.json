@@ -1,0 +1,33 @@
+{
+  "$schema": "./schemas/config.schema.json",
+  "shop_name": "Example Print Shop",
+  "spreadsheet_id": "REPLACE_ME",
+  "tabs": {
+    "job_log": { "name": "Job Log", "sheet_id": 0 },
+    "print_prices": { "name": "Print Prices", "sheet_id": 0 },
+    "client_list": { "name": "Client List", "sheet_id": 0 }
+  },
+  "timezone": "America/Los_Angeles",
+  "default_promise_time": "4:00 PM",
+  "default_done_status": "Not started",
+  "done_statuses": ["Not started", "In progress", "Done", "Picked up", "Paid"],
+  "completed_statuses": ["Done", "Picked up", "Paid"],
+  "billing_add_ons": ["Laminated", "Mounted", "Rounded Corners", "Double-Sided"],
+  "client_shorthand": {
+    "HLC": "Harbor Light Café",
+    "SWG": "Saltwater Grill",
+    "CKB": "Copper Kettle Bakery",
+    "NCC": "Northside Community Church"
+  },
+  "ambiguous_shorthand": {
+    "BD": ["Blue Door Books", "Blue Door Tavern (BD)"]
+  },
+  "group_tags": ["DOWNTOWN EATS"],
+  "client_defaults": {
+    "Harbor Light Café": {
+      "Menus": { "size": "8.5x11", "paper_type": "Smooth cover" }
+    }
+  },
+  "duplicate_window_days": 30,
+  "recent_rows_to_scan": 120
+}

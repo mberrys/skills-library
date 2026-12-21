@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "print-recorder/config.schema.json",
+  "title": "print-recorder shop config",
+  "type": "object",
+  "required": ["spreadsheet_id", "tabs", "timezone", "default_promise_time"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "shop_name": { "type": "string" },
+    "spreadsheet_id": { "type": "string", "description": "The ID in the sheet URL, between /d/ and /edit. REPLACE_ME means not set up yet." },
+    "tabs": {
+      "type": "object",
+      "required": ["job_log", "print_prices", "client_list"],
+      "properties": {
+        "job_log": { "$ref": "#/$defs/tab" },
+        "print_prices": { "$ref": "#/$defs/tab" },
+        "client_list": { "$ref": "#/$defs/tab" }
+      },
+      "additionalProperties": false
+    },
+    "timezone": { "type": "string", "description": "IANA zone used to read and write every date." },
+    "default_promise_time": { "type": "string", "pattern": "^(1[0-2]|[1-9]):[0-5][0-9] (AM|PM)$" },
+    "default_done_status": { "type": "string" },
+    "done_statuses": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "completed_statuses": { "type": "array", "items": { "type": "string" } },
+    "billing_add_ons": { "type": "array", "items": { "type": "string" } },
+    "client_shorthand": { "type": "object", "additionalProperties": { "type": "string" } },
+    "ambiguous_shorthand": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 2 } },
+    "group_tags": { "type": "array", "items": { "type": "string" } },
+    "client_defaults": {
+      "type": "object",
+      "description": "Client name -> job type -> documented Size and Paper Type.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": { "size": { "type": "string" }, "paper_type": { "type": "string" } },
+          "additionalProperties": false
+        }
+      }
+    },
+    "duplicate_window_days": { "type": "integer", "minimum": 1 },
+    "recent_rows_to_scan": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "tab": {
+      "type": "object",
+      "required": ["name", "sheet_id"],
+      "properties": { "name": { "type": "string" }, "sheet_id": { "type": "integer", "minimum": 0 } },
+      "additionalProperties": false
+    }
+  }
+}
