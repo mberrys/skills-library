@@ -1,4 +1,4 @@
-# 03 — Tier 2 price, then learning it
+# 03: Tier 2 price, then learning it
 
 **Request**
 
@@ -28,8 +28,8 @@ All three match the order's name after stripping the descriptor, and they disagr
 
 ```
 Before I log Bulletins for Northside Community Church (200 × 5.5x8.5 Laid ivory, due Thursday 2026-10-22 2:00 PM), which price?
-  1. $0.25 — last billed on #708, 2026-10-14 (Recommended)
-  2. $0.22 — last billed on #704, 2026-09-23
+  1. $0.25: last billed on #708, 2026-10-14 (Recommended)
+  2. $0.22: last billed on #704, 2026-09-23
 ```
 
 **Answer:** 1.
@@ -54,4 +54,5 @@ The existing text-price row stays. The skill never edits catalog rows unless ask
 Logged #713: Bulletins for Northside Community Church, 200 × 5.5x8.5 Laid ivory, due Thursday 2026-10-22 2:00 PM.
 Cost per $0.25 from your answer.
 Added Bulletins / Northside Community Church / 5.5x8.5 / Laid ivory at $0.25 to Print Prices.
+https://docs.google.com/spreadsheets/d/{spreadsheet_id}/edit
 ```

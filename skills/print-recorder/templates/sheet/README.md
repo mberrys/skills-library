@@ -1,6 +1,6 @@
 # Sheet templates
 
-Blank layouts for the three tabs print-recorder reads, filled with **fictional** sample rows. Every client, job, and price here is made up.
+Layouts for the three tabs print-recorder reads, with **fictional** sample rows. Every client, job, and price here is made up.
 
 | File | Tab | Notes |
 |---|---|---|
@@ -8,7 +8,7 @@ Blank layouts for the three tabs print-recorder reads, filled with **fictional**
 | `print-prices.csv` | Print Prices | Sorted by Client, then Print Job. Row 5 shows a text price the skill must ignore. |
 | `client-list.csv` | Client List | `GRP` holds group tags, which are never clients. |
 
-To start a new tracker: import each CSV into its own tab of one Google Sheet (File → Import → Insert new sheet), delete the sample rows, then put the spreadsheet ID and each tab's `sheetId` (the `gid=` number in the tab's URL) into `../../config.json`.
+To start a new tracker: import each CSV into its own tab of one Google Sheet (File → Import → Insert new sheet), delete the sample rows, then put the spreadsheet ID and each tab's `sheet_id` (the `gid=` number in the tab's URL) into `../../config.json`.
 
 Formats the skill applies to new rows: Cost per `$#,##0.00`, Promised `yyyy-mm-dd h:mm am/pm`, Rcvd `yyyy-mm-dd`, Promised and Rcvd left-aligned.
 

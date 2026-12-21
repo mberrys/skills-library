@@ -9,7 +9,7 @@ Record print jobs accurately in a print shop's job tracker, a Google Sheet with 
 
 ## Setup
 
-Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the column order, the time zone, the promise-time default, client shorthand, ambiguous shorthand, and group tags. Read it at the start of every workflow. If it still holds the `REPLACE_ME` placeholders, stop and ask the user for their spreadsheet link instead of guessing. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has blank tab layouts and reply formats, and [`examples/`](examples/) walks through real cases end to end.
+Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the time zone, the promise-time default, the duplicate window and scan depth, client shorthand, ambiguous shorthand, group tags, and documented client defaults. Read it at the start of every workflow. If it still holds the `REPLACE_ME` placeholders, stop and ask the user for their spreadsheet link instead of guessing. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has tab layouts with fictional sample rows and reply formats, and [`examples/`](examples/) walks through six worked cases on fictional data.
 
 ## Targets and tools
 
@@ -25,7 +25,7 @@ Shop-specific values live in [`config.json`](config.json) next to this file: the
 
 ### Dry-run mode
 
-If the user says "dry run", "preview", "test", or "don't save", do every read and every check, but make no write call (including no Print Prices append). Finish with the exact row(s) you would have appended (as a 2D array), any clarification you would have asked, the price source (Print Prices row, Job Log history row, or why none applied), any Print Prices row you would have added, and the duplicate-check result.
+If the user says "dry run", "preview", "test run", "test this", or "don't save", do every read and every check, but make no write call (including no Print Prices append). Finish with the exact row(s) you would have appended (as a 2D array), any clarification you would have asked, the price source (Print Prices row, Job Log history row, or why none applied), any Print Prices row you would have added, and the duplicate-check result.
 
 ## Workflow
 
@@ -53,7 +53,7 @@ If the user says "dry run", "preview", "test", or "don't save", do every read an
 
 - Read `'<Job Log>'!A1:J3` for the header. Then read column A in full (`'<Job Log>'!A:A`) to find the **last filled row** and the **highest ID**. Do not assume the first empty row is the end.
 - The next ID is the highest ID in column A plus 1. Never reuse or skip IDs; for several jobs in one message, number them in order.
-- For the duplicate check and recent-job options, read the last ~120 rows ending at the last filled row.
+- For the duplicate check and recent-job options, read the last `config.recent_rows_to_scan` rows (~120) ending at the last filled row.
 - For price history, read `'<Job Log>'!A:J` in two halves if one read is truncated (for example `A1:J400` and `A400:J`). History covers the whole log, not just the last 120 rows.
 
 ## Client resolution
@@ -82,7 +82,7 @@ Billing add-ons (`Laminated`, `Mounted`, `Rounded Corners`, double-sided) must a
 **Tier 2: Job Log history.** Candidates are earlier Job Log rows that pass the matching rules, from any `Done` status, Paid included.
 - Narrow to rows whose job name matches the order's. If none match by name, keep all candidates.
 - All remaining rows share one price → Defaulted. Use it, and cite the most recent job ID in the reply.
-- They disagree → the price is Probable. Ask, offering each distinct price with the job ID and date it was last billed, most recent first and marked Recommended.
+- They disagree → the price is Probable. Ask, offering each distinct price with the job ID and its Rcvd date, most recent first and marked Recommended.
 - No candidates → leave `Cost per` blank and say so.
 
 Never borrow a price from another client, size, or paper (a "Harbor Light labels" row under Harbor Light Café does not price a Saltwater Grill job; a Copper Kettle price does not price a Saltwater Grill job, even in the same group).
@@ -138,7 +138,7 @@ Before writing, verify: a non-empty Job and one resolved or pending Client; Size
 
 ## Duplicate detection
 
-From the last ~120 rows of the log, a duplicate needs all of: the same Client, the same Size, the same Quantity, the same Paper Type, and the same Promised date and time, with Rcvd within the last 30 days. Compare the values yourself after reading.
+From the last `config.recent_rows_to_scan` rows of the log, a duplicate needs all of: the same Client, the same Size, the same Quantity, the same Paper Type, and the same Promised date and time, with Rcvd within the last `config.duplicate_window_days` days (30). Compare the values yourself after reading.
 
 On a match, ask: `A similar job already exists (ID X, received Y). Create another order anyway?` with `Do not create (Recommended)` and `Create another order`.
 

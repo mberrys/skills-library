@@ -1,6 +1,6 @@
 # skills-library
 
-A collection of custom skills for tightly scoped tasks. Each skill lives in `skills/<name>/` with its `SKILL.md` plus any config, schemas, templates, worked examples, and evals it needs.
+Claude skills I wrote. A skill is a folder of instructions and reference files that Claude loads to do one job the same way every time. Each skill lives in `skills/<name>/` with its `SKILL.md` plus any config, schemas, templates, worked examples, and evals it needs.
 
 | Skill | What it does |
 |---|---|
@@ -8,4 +8,4 @@ A collection of custom skills for tightly scoped tasks. Each skill lives in `ski
 
 ## Using a skill
 
-Copy a skill's folder into your Claude skills (or zip it and upload it in Claude's settings under Skills), then fill in its `config.json` if it has one. Each skill's README says what it needs.
+Copy the folder into `~/.claude/skills/` for Claude Code, or zip it and upload it in Claude's settings under Skills, then fill in its `config.json` if it has one. Each skill's README says what it needs.

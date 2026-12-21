@@ -1,4 +1,4 @@
-# 06 — Dry run with ambiguous shorthand
+# 06: Dry run with ambiguous shorthand
 
 **Request**
 
@@ -17,11 +17,11 @@
 ```
 Dry run, nothing written.
 
-Row: [[713, "Postcards", "Blue Door Tavern (BD)", "4x6", 500, "$0.15", "Not started", "Smooth cover", "2026-10-27 4:00 PM", "2026-10-21"]]
+Row (if Blue Door Tavern (BD)): [[713, "Postcards", "Blue Door Tavern (BD)", "4x6", 500, "$0.15", "Not started", "Smooth cover", "2026-10-27 4:00 PM", "2026-10-21"]]
 Price source: Job Log #710 (2026-10-20)
-Would ask: Which client is BD?
-  1. Blue Door Tavern (BD) — Postcards, $0.15 from Job Log #710 (Recommended)
-  2. Blue Door Books — Postcards, no matching price, left blank
+Would ask: Which client is BD? Tavern is recommended because it has a matching past job (#710).
+  1. Blue Door Tavern (BD): Postcards, $0.15 from Job Log #710 (Recommended)
+  2. Blue Door Books: Postcards, no matching price, left blank
 Would add to Print Prices: ["Postcards", "Blue Door Tavern (BD)", "4x6", "Smooth cover", "$0.15"]
 Duplicate check: no match in the last 120 rows
 ```

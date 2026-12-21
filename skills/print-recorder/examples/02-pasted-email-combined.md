@@ -1,4 +1,4 @@
-# 02 — Pasted email, combined line items
+# 02: Pasted email, combined line items
 
 **Request**
 
@@ -19,7 +19,7 @@
 
 ```
 Before I log Table Tents for Saltwater Grill (100, due Monday 2026-10-26 4:00 PM), I need the size and paper:
-  1. 4x6 Smooth cover, as on #712 — Table Tents, $0.35 from Print Prices (Recommended)
+  1. 4x6 Smooth cover, as on #712: Table Tents, $0.35 from Print Prices (Recommended)
   2. Something else
 ```
 
@@ -41,4 +41,5 @@ Price lookup redone with 4x6 / Smooth cover: one Print Prices candidate, $0.35 �
 Logged #713: Table Tents for Saltwater Grill, 100 × 4x6 Smooth cover, due Monday 2026-10-26 4:00 PM.
 Cost per $0.35 from Print Prices (Table Tents row).
 Combined 60 patio + 40 bar = 100.
+https://docs.google.com/spreadsheets/d/{spreadsheet_id}/edit
 ```

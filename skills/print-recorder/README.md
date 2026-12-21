@@ -1,14 +1,14 @@
 # print-recorder
 
-A Claude skill that records print jobs in a print shop's Google Sheet job tracker without guessing. It turns a request like "log 300 HLC menus for friday", or a pasted client email, into one verified row with the right client, specs, deadline, and price, and asks one question only when something is genuinely unknown.
+A Claude skill that records print jobs in a print shop's Google Sheet job tracker without guessing. It turns a request like "log 300 HLC menus for friday", or a pasted client email, into one verified row with the right client, specs, deadline, and price, and asks one question only when a value can't be determined.
 
 ## What it does
 
-- **Resolves every field with a known source.** Each field is Explicit, Defaulted, Probable, or Missing. Only Probable and Missing fields reach the user, in one consolidated question.
+- **Labels every field by where its value came from.** Each field is Explicit, Defaulted, Probable, or Missing. Only Probable and Missing fields reach the user, in one consolidated question.
 - **Prices from the shop's own history.** It checks the Print Prices catalog first, then past jobs for the same client, size, and paper. It never borrows a price from another client.
-- **Learns prices.** A price settled from history or from the user's answer is added to the catalog, so the next order matches directly.
+- **Saves settled prices.** A price settled from history or from the user's answer is added to the catalog, so the next order matches directly.
 - **Guards the log.** It computes IDs from the live sheet, checks for duplicates, re-reads every write, and never writes a partial row.
-- **Handles dates the way a counter does.** "Friday" means the next Friday, a date-only deadline means 4:00 PM, and no midnight placeholders.
+- **Reads dates the way front-counter staff do.** "Friday" means the next Friday, a date-only deadline means 4:00 PM, and an unknown time is never written as midnight.
 
 ## Files
 

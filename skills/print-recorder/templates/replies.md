@@ -6,20 +6,20 @@ Fill the `{placeholders}`. Keep each reply to the lines shown, and leave out any
 
 ```
 Logged #{id}: {Job} for {Client}, {Quantity} × {Size} {Paper Type}, due {Promised weekday} {Promised}.
-Cost per {Cost per} from {price source}.
+{price line}
 {Combined: itemize the breakdown, e.g. "Combined 60 patio + 40 bar = 100."}
 {Learned: "Added {Job} / {Client} / {Size} / {Paper Type} at {price} to Print Prices."}
 {Notes: one line of production details with no column, or "File not stored in the sheet."}
 {Sheet link}
 ```
 
-`{price source}` is one of:
+The price line is one of:
 
-- `Print Prices ({Print Job} row)`
-- `Job Log #{id} ({Rcvd})`
-- `your answer`
-- `you`, when the order stated the price
-- `nowhere: no matching price, left blank`
+- `Cost per {price} from Print Prices ({Print Job} row).`
+- `Cost per {price} from Job Log #{id} ({Rcvd}).`
+- `Cost per {price} from your answer.`
+- `Cost per {price}, as stated in the order.`
+- `Cost per left blank: no matching price.`
 
 ## Consolidated question
 
@@ -29,8 +29,8 @@ One question for every Probable and Missing field, across every job in the messa
 Before I log {Job} for {Client} ({Quantity}, due {Promised}), I need:
 
 {Field}: {question}
-  1. {value} — {resulting title}, {price} from {source} (Recommended)
-  2. {value} — {resulting title}, {price} from {source}
+  1. {value}: {resulting title}, {price} from {source} (Recommended)
+  2. {value}: {resulting title}, {price} from {source}
 ```
 
 ## Duplicate
