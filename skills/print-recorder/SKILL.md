@@ -9,7 +9,7 @@ Record print jobs accurately in a print shop's job tracker, a Google Sheet with 
 
 ## Setup
 
-Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the time zone, the promise-time default, the Done statuses, billing add-ons, the duplicate window and scan depth, client shorthand, ambiguous shorthand, group tags, and documented client defaults. Read it at the start of every workflow. If it still holds `REPLACE_ME`, or the user asks to set up or change the skill's settings, follow [`references/setup.md`](references/setup.md) before recording anything: it welcomes a new user, offers a demo on sample data, walks them through linking their sheet, and produces a filled-in config. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has tab layouts with fictional sample rows and reply formats, and [`examples/`](examples/) walks through six worked cases on fictional data.
+Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the time zone, the promise-time default, the Done statuses, billing add-ons, the duplicate window and scan depth, client shorthand, ambiguous shorthand, group tags, and documented client defaults. Read it at the start of every workflow. If it still holds `REPLACE_ME`, or the user asks to set up or change the skill's settings, follow [`references/setup.md`](references/setup.md) before recording anything: it welcomes a new user, offers a demo on sample data, walks them through linking their sheet, and produces a filled-in config. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has header-only tab layouts, a column guide, a fictional sample shop, and reply formats, and [`examples/`](examples/) walks through six worked cases on fictional data.
 
 ## Targets and tools
 
@@ -114,9 +114,9 @@ Interpret and convert in `config.timezone`.
 
 - A bare weekday means the next such day strictly after today. Today's own weekday name means a week from today unless the user says "today". Say the resolved date in your reply.
 - `Rcvd` omitted: today's date.
-- `Promised`: a date-only deadline means `config.default_promise_time` local (4:00 PM in the example config). Omitted: that time on the first Monday–Friday after the later of today or `Rcvd`, never same-day, unless the user says to default to today (then today at that time, valid while it has not passed). Never write a midnight placeholder (`12:00 AM`) as a stand-in for an unknown time.
+- `Promised`: a date-only deadline means `config.default_promise_time` local (4:00 PM by default). Omitted: that time on the first Monday–Friday after the later of today or `Rcvd`, never same-day, unless the user says to default to today (then today at that time, valid while it has not passed). Never write a midnight placeholder (`12:00 AM`) as a stand-in for an unknown time.
 - Explicit same-day deadlines are valid unless the stated time has already passed. A deadline in the past needs a corrected deadline from the user. `Promised` must not precede `Rcvd` unless the user confirms.
-- `Done` defaults to `config.default_done_status` (`Not started` in the example config), and must be one of `config.done_statuses`.
+- `Done` defaults to `config.default_done_status` (`Not started` by default), and must be one of `config.done_statuses`.
 
 ### Titles and notes
 

@@ -1,15 +1,15 @@
 # Sheet templates
 
-Layouts for the three tabs print-recorder reads, with **fictional** sample rows. Every client, job, and price here is made up.
+Layouts for the three tabs print-recorder uses.
 
-| File | Tab | Notes |
-|---|---|---|
-| `job-log.csv` | Job Log | Columns A to J in the order the skill writes them. IDs ascend with no gaps. |
-| `print-prices.csv` | Print Prices | Sorted by Client, then Print Job. Row 5 shows a text price the skill must ignore. |
-| `client-list.csv` | Client List | `GRP` holds group tags, which are never clients. |
+| Folder | What's in it |
+|---|---|
+| `blank/` | Header rows only. Import these to start a real tracker. |
+| `sample/` | The same headers with a small **fictional** shop's data, plus that shop's `config.json` (no sheet linked). The examples, the evals and the demo all run on it. Every client, job and price is made up. |
+| [`columns.md`](columns.md) | What each column holds, its type and format, and the rules the skill enforces. |
 
-To start a new tracker: import each CSV into its own tab of one Google Sheet (File → Import → Insert new sheet), delete the sample rows, then put the spreadsheet ID and each tab's `sheet_id` (the `gid=` number in the tab's URL) into `../../config.json`.
+To start a tracker: import each CSV in `blank/` into its own tab of one Google Sheet (File → Import → Insert new sheet). Setup then reads the spreadsheet ID and each tab's `sheet_id` for `../../config.json`.
 
 Formats the skill applies to new rows: Cost per `$#,##0.00`, Promised `yyyy-mm-dd h:mm am/pm`, Rcvd `yyyy-mm-dd`, Promised and Rcvd left-aligned.
 
-The worked examples in `../../examples/` all start from this data, with "today" set to Wednesday 2026-10-21, 10:15 AM Pacific.
+In `sample/`, "today" is Wednesday 2026-10-21, 10:15 AM Pacific. Row 5 of `print-prices.csv` holds a text price on purpose: the skill must ignore it.

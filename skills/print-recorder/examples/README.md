@@ -1,6 +1,6 @@
 # Worked examples
 
-Each example starts from the fictional sample sheet in [`../templates/sheet/`](../templates/sheet/), with "today" set to **Wednesday 2026-10-21, 10:15 AM Pacific**. The highest ID in the log is 712, so the next new row is 713.
+Each example starts from the fictional sample sheet in [`../templates/sheet/sample/`](../templates/sheet/sample/), using that folder's `config.json`, with "today" set to **Wednesday 2026-10-21, 10:15 AM Pacific**. The highest ID in the log is 712, so the next new row is 713.
 
 | # | Case | What it shows |
 |---|---|---|

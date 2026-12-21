@@ -15,10 +15,10 @@ A Claude skill that records print jobs in a print shop's Google Sheet job tracke
 | Path | What it is |
 |---|---|
 | [`SKILL.md`](SKILL.md) | The skill's instructions |
-| [`config.json`](config.json) | Shop settings: spreadsheet ID, tab IDs, time zone, client shorthand, defaults. Ships with placeholders |
+| [`config.json`](config.json) | Shop settings: spreadsheet ID, tab IDs, time zone, client shorthand, defaults. Ships unconfigured, with no shop data |
 | [`references/setup.md`](references/setup.md) | The first-run setup the skill follows to fill in `config.json` |
 | [`schemas/`](schemas/) | JSON Schemas for the config, a Job Log row, and the per-field resolution record |
-| [`templates/sheet/`](templates/sheet/) | CSV layouts for the three tabs, with fictional sample data |
+| [`templates/sheet/`](templates/sheet/) | Header-only CSVs for the three tabs (`blank/`), a column guide with types and rules (`columns.md`), and a fictional sample shop (`sample/`) |
 | [`templates/replies.md`](templates/replies.md) | Reply formats: recorded, question, duplicate, update, dry run |
 | [`examples/`](examples/) | Six worked cases, start to finish |
 | [`evals/evals.json`](evals/evals.json) | Test prompts with checkable expectations |
@@ -32,6 +32,6 @@ The skill ships unconfigured, and it sets itself up the first time you use it.
 3. In Claude Code it saves the filled-in `config.json` itself. In the Claude apps it hands you the file: replace it in your copy of the folder, zip the folder, and upload it again.
 4. Try the dry run it suggests. A dry run does every read and check and writes nothing.
 
-No tracker yet? Import the CSVs in `templates/sheet/` as three tabs of one Google Sheet and clear the sample rows. To change a setting later, ask it ("add SWG as shorthand for Saltwater Grill").
+No tracker yet? Import the header-only CSVs in `templates/sheet/blank/` as three tabs of one Google Sheet. To change a setting later, ask it ("add SWG as shorthand for Saltwater Grill").
 
 All client names, jobs, and prices in this folder are fictional.

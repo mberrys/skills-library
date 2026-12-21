@@ -23,17 +23,17 @@ If the user arrived with an order, say you'll come back to it once setup is done
 
 - **1:** go to step 1.
 - **2:** run the demo below, then offer setup.
-- **3:** give them the three CSVs in `templates/sheet/` and the import steps from its README, then wait for their sheet link and go to step 1.
+- **3:** give them the three header-only CSVs in `templates/sheet/blank/`, the import steps from `templates/sheet/README.md`, and `templates/sheet/columns.md`, then wait for their sheet link and go to step 1.
 
 ### Demo
 
-Use the fictional shop in `templates/sheet/` and the shipped `config.json`, with no connector calls and nothing written. Read the CSVs as the live sheet, set "today" to Wednesday 2026-10-21, 10:15 AM Pacific, and run [`examples/02`](../examples/02-pasted-email-combined.md) as a dry run: show the pasted email, the one question the skill asks, and the row it would write. Then offer one more of their choice (a price learned from past jobs, `examples/03`; a duplicate, `examples/04`; or their own made-up order against the sample clients). Say plainly that it is sample data.
+Use the fictional shop in `templates/sheet/sample/` and its `config.json`, with no connector calls and nothing written. Read the CSVs as the live sheet, set "today" to Wednesday 2026-10-21, 10:15 AM Pacific, and run [`examples/02`](../examples/02-pasted-email-combined.md) as a dry run: show the pasted email, the one question the skill asks, and the row it would write. Then offer one more of their choice (a price learned from past jobs, `examples/03`; a duplicate, `examples/04`; or their own made-up order against the sample clients). Say plainly that it is sample data.
 
-The shipped `config.json` is an example for a fictional shop. Every value in it gets replaced, not just `REPLACE_ME`.
+The shipped `config.json` is unconfigured: `REPLACE_ME` marks values only the user can give, and the rest are starting defaults to confirm. `templates/sheet/sample/config.json` shows a filled-in config for the fictional sample shop.
 
 ## 1. Find the sheet
 
-Ask for the Google Sheet link. If they don't have a tracker yet, point them to `templates/sheet/`: import the three CSVs as three tabs of one new sheet, delete the sample rows, and send the link.
+Ask for the Google Sheet link. If they don't have a tracker yet, point them to `templates/sheet/blank/`: import the three CSVs as three tabs of one new sheet and send the link.
 
 Take the spreadsheet ID from the link: the segment after `/d/`, up to the next slash. → `spreadsheet_id`
 
@@ -49,11 +49,11 @@ Print Prices → "{tab name}" (sheet_id {id})
 Client List  → "{tab name}" (sheet_id {id})
 ```
 
-Never guess when two tabs fit one role equally well: ask. If a role has no matching tab, say which one is missing and point to `templates/sheet/`. → `tabs.*.name`, `tabs.*.sheet_id`
+Never guess when two tabs fit one role equally well: ask. If a role has no matching tab, say which one is missing and point to `templates/sheet/blank/`. → `tabs.*.name`, `tabs.*.sheet_id`
 
 ## 3. Check the columns
 
-Read row 1 of each tab and compare it with the layouts in `templates/sheet/`. The Job Log must have exactly `ID, Job, Client, Size, Quantity, Cost per, Done, Paper Type, Promised, Rcvd` in columns A to J, because the skill reads, writes and formats by column position. Print Prices must have `Print Job, Client, Size, Paper Type, Price per` in A to E. The Client List needs a `Name` column; `GRP` is optional.
+Read row 1 of each tab and compare it with `templates/sheet/blank/` and `templates/sheet/columns.md`. The Job Log must have exactly `ID, Job, Client, Size, Quantity, Cost per, Done, Paper Type, Promised, Rcvd` in columns A to J, because the skill reads, writes and formats by column position. Print Prices must have `Print Job, Client, Size, Paper Type, Price per` in A to E. The Client List needs a `Name` column; `GRP` is optional.
 
 If a header differs, stop and show the difference. The fix is to rename or reorder the sheet's columns to match. A different layout would mean editing every range and column letter in SKILL.md, not just its column lists, so don't suggest that unless the user asks.
 
@@ -85,7 +85,7 @@ Put every proposal and open question into one message, with a recommended answer
 
 ## 6. Build and check the config
 
-Fill every key. Empty `client_shorthand`, `ambiguous_shorthand`, `group_tags` and `client_defaults` unless the user supplied entries, so no example value survives. Check the result against `schemas/config.schema.json` and show it to the user in one code block.
+Fill every key, and confirm the starting defaults rather than keeping them silently. Check the result against `schemas/config.schema.json` and show it to the user in one code block.
 
 ## 7. Save it
 

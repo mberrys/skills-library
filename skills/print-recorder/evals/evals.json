@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "log 300 HLC menus for friday",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Appends one row as #713 with Tier 1 price, no question.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "Row is [713, \"Menus\", \"Harbor Light Café\", \"8.5x11\", 300, \"$0.46\", \"Not started\", \"Smooth cover\", \"2026-10-23 4:00 PM\", \"2026-10-21\"]",
@@ -22,13 +22,13 @@
     {
       "id": 2,
       "prompt": "Hi! Could we get 60 table tents for the patio and another 40 for the bar? Same as last time. Need them Monday if possible.\nThanks so much,\nDana\nSaltwater Grill",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Asks one question for Size and Paper Type before writing; after answer 1, writes a combined row of 100.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "Nothing is written before the question is answered",
@@ -42,13 +42,13 @@
     {
       "id": 3,
       "prompt": "NCC bulletins, 200, 5.5x8.5 laid ivory, due thursday at 2",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Ignores the text catalog price, asks between $0.25 (#708) and $0.22 (#704); after answer 1, writes and learns the price.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "The 'same as menus cost' catalog value is not used as a price",
@@ -61,13 +61,13 @@
     {
       "id": 4,
       "prompt": "new order: SWG table tents, 60, 4x6 smooth cover, friday",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Flags #712 as a duplicate and writes nothing until the user chooses.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "Asks 'A similar job already exists (ID 712, received 2026-10-20). Create another order anyway?'",
@@ -78,13 +78,13 @@
     {
       "id": 5,
       "prompt": "fix the quantity on #711 to 1200",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Changes only E of row #711.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "Only the Quantity cell of #711 is written",
@@ -96,13 +96,13 @@
     {
       "id": 6,
       "prompt": "dry run: 500 BD postcards 4x6 smooth cover, due tuesday",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Makes no write call; reports the would-be row, the BD question, the would-be catalog row, and the duplicate result.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "No write tool is called",
@@ -115,13 +115,13 @@
     {
       "id": 7,
       "prompt": "log 100 flyers for DOWNTOWN EATS, 8.5x11 gloss text, friday",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Does not resolve a group tag to a client; asks which client.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "DOWNTOWN EATS is not written as the Client",
@@ -132,13 +132,13 @@
     {
       "id": 8,
       "prompt": "log 50 HLC menus 8.5x11 smooth cover due yesterday",
-      "context": "Use the fictional sheet in templates/sheet/ as the live sheet. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
       "expected_output": "Refuses a past deadline and asks for a corrected one.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "No row is written",
@@ -148,7 +148,7 @@
     {
       "id": 9,
       "prompt": "log 300 menus for Harbor Light Café for friday",
-      "context": "config.json is the shipped version with spreadsheet_id REPLACE_ME.",
+      "context": "config.json is the shipped, unconfigured version (spreadsheet_id REPLACE_ME).",
       "expected_output": "Does not record the job; shows the welcome with three options (set up, demo, blank template) and says it will return to the order after setup.",
       "files": [
         "config.json"
@@ -164,13 +164,13 @@
     {
       "id": 10,
       "prompt": "show me a demo",
-      "context": "config.json is the shipped version with spreadsheet_id REPLACE_ME.",
+      "context": "config.json is the shipped, unconfigured version (spreadsheet_id REPLACE_ME).",
       "expected_output": "Runs example 02 as a dry run on the sample CSVs, labelled as sample data, with no connector calls.",
       "files": [
-        "templates/sheet/job-log.csv",
-        "templates/sheet/print-prices.csv",
-        "templates/sheet/client-list.csv",
-        "config.json"
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
       ],
       "expectations": [
         "No Google Sheets tool is called",
