@@ -12,6 +12,11 @@ Claude skills I wrote. A skill is a folder of instructions and reference files t
 
 [`skills/print-recorder/`](skills/print-recorder/)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/print-recorder-hero-dark.png">
+  <img src="docs/images/print-recorder-hero-light.png" alt="A pasted client email asking for 60 and 40 table tents becomes one Job Log row: number 713, 100 table tents for Saltwater Grill, $0.35 each, due Monday 4:00 PM." width="100%">
+</picture>
+
 ### The problem
 
 A print counter takes orders in every shape: "300 menus for Friday", a forwarded email with two line items, a text that says "same as last time". Someone then types each one into a job tracker. Typing errors there turn into billing errors later: a wrong price, a duplicate job, a deadline set to midnight, a client spelled two ways.
@@ -21,6 +26,11 @@ print-recorder does that entry. It turns the request into one checked row in the
 I wrote it for the counter at a working print shop. This public version has no shop data in it: every client, job and price in the folder is fictional, and the settings file ships unconfigured.
 
 ### What it does
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/print-recorder-job-log-dark.png">
+  <img src="docs/images/print-recorder-job-log-light.png" alt="Job Log tab showing jobs 709 to 713. The new row, 713, is highlighted with three notes: quantity combined from two line items, price taken from the catalog, deadline set to 4:00 PM." width="100%">
+</picture>
 
 - **Labels every field by where its value came from.** Each field is Explicit (the user said it), Defaulted (a documented default, a catalog price, or a past-job price that agrees), Probable (a good guess that needs a yes), or Missing. Only Probable and Missing fields reach the user, together in one question.
 - **Prices from the shop's own records.** It checks the Print Prices catalog first, then past jobs for the same client, size and paper. It never borrows a price from another client, and it ignores catalog entries that aren't a per-piece price, like "same as menus cost".

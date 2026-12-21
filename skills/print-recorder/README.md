@@ -1,5 +1,10 @@
 # print-recorder
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/print-recorder-hero-dark.png">
+  <img src="../../docs/images/print-recorder-hero-light.png" alt="A pasted client email asking for 60 and 40 table tents becomes one Job Log row: number 713, 100 table tents for Saltwater Grill, $0.35 each, due Monday 4:00 PM." width="100%">
+</picture>
+
 A Claude skill that records print jobs in a print shop's Google Sheet job tracker without guessing. It turns a request like "log 300 HLC menus for friday", or a pasted client email, into one verified row with the right client, specs, deadline, and price, and asks one question only when a value can't be determined.
 
 ## What it does
@@ -11,6 +16,11 @@ A Claude skill that records print jobs in a print shop's Google Sheet job tracke
 - **Reads dates the way front-counter staff do.** "Friday" means the next Friday, a date-only deadline means 4:00 PM, and an unknown time is never written as midnight.
 
 ## How an order flows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/print-recorder-flow-dark.png">
+  <img src="../../docs/images/print-recorder-flow-light.png" alt="Three steps: the pasted email; the one question the skill asks about size and paper; and the confirmation that job 713 was logged with 60 plus 40 combined to 100." width="100%">
+</picture>
 
 1. Read the Job Log and the Print Prices tab.
 2. Parse the request into Job, Client, Quantity, Size, Paper Type, Promised, add-ons and notes.
@@ -35,6 +45,11 @@ The skill ships unconfigured, and it sets itself up the first time you use it. T
 No tracker yet? Import the header-only CSVs in `templates/sheet/blank/` as three tabs of one Google Sheet. To change a setting later, ask it ("add SWG as shorthand for Saltwater Grill").
 
 ## The sheet
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/print-recorder-job-log-dark.png">
+  <img src="../../docs/images/print-recorder-job-log-light.png" alt="Job Log tab showing jobs 709 to 713. The new row, 713, is highlighted with three notes: quantity combined from two line items, price taken from the catalog, deadline set to 4:00 PM." width="100%">
+</picture>
 
 Three tabs in one Google Sheet. Header-only CSVs for each are in [`templates/sheet/blank/`](templates/sheet/blank/), and [`columns.md`](templates/sheet/columns.md) gives every column's type, format and rules.
 
