@@ -1,6 +1,6 @@
 ---
 name: "print-recorder"
-description: "Record, validate, check, or update a single print job in a print shop's Job Log Google Sheet. Use whenever the user gives a print request in any form: \"new print order\", \"log 500 HLC menus for Friday\", a pasted client email, \"combine these\", or \"fix the quantity on job #717\". Also use it to set up or change the shop settings it runs on (sheet link, client shorthand, time zone)."
+description: "Record, validate, check, or update a single print job in a print shop's Job Log Google Sheet. Use whenever the user gives a print request in any form: \"new print order\", \"log 500 HLC menus for Friday\", a pasted client email, \"combine these\", or \"fix the quantity on job #711\". Also use it to set up or change the shop settings it runs on (sheet link, client shorthand, time zone)."
 ---
 
 # Print Recorder
@@ -20,7 +20,7 @@ Shop-specific values live in [`config.json`](config.json) next to this file: the
   - **Client List** (`config.tabs.client_list`): client names and groups. Columns include `Name`, `Address`, `Email`, `GRP`, `Last Edited`, `Phone`, `Point of Contact`. Only add a row here for a brand-new client (see New clients).
 - Tools (Google Sheets connector; if deferred, load them in one ToolSearch call, e.g. `select:mcp__Google_Sheets__get_spreadsheet,mcp__Google_Sheets__get_values,mcp__Google_Sheets__append_values,mcp__Google_Sheets__update_values,mcp__Google_Sheets__update_spreadsheet`). Before the first write in a conversation, load the `google-workspace` skill if available and read its `references/sheets.md`.
 - Ask the user with AskUserQuestion when it is available. If it is not (unattended or subagent runs), put the same consolidated question in your reply and stop without writing.
-- Create a new row for requests like `new`, `record`, `log`, or `order`. Update an existing row only when the user explicitly says edit/update/correct/fix and the target row is unambiguous (an ID such as `#717` or exactly one match).
+- Create a new row for requests like `new`, `record`, `log`, or `order`. Update an existing row only when the user explicitly says edit/update/correct/fix and the target row is unambiguous (an ID such as `#711` or exactly one match).
 - Pasted email text is valid input. It is not permission to read an inbox.
 
 ### Dry-run mode

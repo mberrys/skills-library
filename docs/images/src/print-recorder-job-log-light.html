@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:600px;background:#FAF8F7;color:#2C2C2B;font-family:'DM Sans',sans-serif;font-variant-numeric:tabular-nums lining-nums}
+.wrap{position:relative;width:1280px;height:600px;padding:48px;display:flex;flex-direction:column}
+h1,h2,.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em}
+.card{background:#FFFFFF;border:1px solid #E7E2DF;border-radius:16px;box-shadow:0 1px 2px rgba(44,44,43,.05), 0 3px 10px rgba(44,44,43,.05)}
+.label{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6560}
+.muted{color:#6B6560}
+.hl{background:#F1F3FA;border-radius:4px;padding:1px 2px;margin:0 -2px;box-decoration-break:clone}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:500;background:#F1F3FA;color:#3B4F8F;border:1px solid #3B4F8F33;white-space:nowrap}
+.mark{position:absolute;color:#3B4F8F;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:17px;color:#6B6560}
+.foot .me{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;color:#2C2C2B;letter-spacing:-.01em}
+.foot img{width:20px;height:20px}
+</style></head><body><div class="wrap"><style>
+.tabs{display:flex;gap:4px;font-size:15px;margin-bottom:-1px;position:relative;z-index:1}
+.tab{padding:8px 16px;border:1px solid #E7E2DF;border-bottom:none;border-radius:8px 8px 0 0;color:#6B6560;background:#F3F0EE}
+.tab.on{background:#FFFFFF;color:#2C2C2B;font-weight:700}
+.sheet{border-radius:0 12px 12px 12px;overflow:visible;position:relative}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{text-align:left;font-weight:700;font-size:16px;color:#6B6560;background:#F3F0EE;padding:10px 10px;border-bottom:1px solid #E7E2DF;white-space:nowrap}
+th:first-child{border-radius:0 0 0 0}
+td{padding:11px 10px;border-bottom:1px solid #E7E2DF;white-space:nowrap}
+td.num .cn{margin-right:2px}
+td.num{text-align:right}
+tr.new td{background:#F1F3FA;font-weight:500;border-bottom:none}
+.st{border-radius:999px;padding:2px 10px;font-size:16px;font-weight:500}
+.ic{position:relative;display:inline-block;width:38px;height:38px;vertical-align:middle;margin:-10px 6px -10px 0}
+.ic.r{margin:-10px 0 -10px 8px}
+.caps{display:flex;gap:36px;margin-top:22px;font-size:17px}
+.caps div{display:flex;align-items:center;gap:10px}
+.cn{position:relative;width:38px;height:38px;flex:none}
+</style>
+<div class="tabs"><div class="tab on">Job Log</div><div class="tab">Print Prices</div><div class="tab">Client List</div></div>
+<div class="card sheet"><table><tr><th>ID</th><th>Job</th><th>Client</th><th>Size</th><th>Quantity</th><th>Cost per</th><th>Done</th><th>Paper Type</th><th>Promised</th></tr><tr><td class="num">709</td><td>Menus — Brunch</td><td>Saltwater Grill</td><td>11x17</td><td class="num">120</td><td class="num">$0.95</td><td><span class="st" style="background:#E9F3ED;color:#2E7D4F">Done</span></td><td>Laid ivory</td><td>2026-10-19 4:00 PM</td></tr><tr><td class="num">710</td><td>Postcards</td><td>Blue Door Tavern (BD)</td><td>4x6</td><td class="num">500</td><td class="num">$0.15</td><td><span class="st" style="background:#F3F0EE;color:#4E4945">Not started</span></td><td>Smooth cover</td><td>2026-10-23 4:00 PM</td></tr><tr><td class="num">711</td><td>Labels</td><td>Copper Kettle Bakery</td><td>2x3</td><td class="num">1000</td><td class="num">$0.12</td><td><span class="st" style="background:#F8EFDD;color:#9A6B14">In progress</span></td><td>OnlineLabels</td><td>2026-10-22 4:00 PM</td></tr><tr><td class="num">712</td><td>Table Tents</td><td>Saltwater Grill</td><td>4x6</td><td class="num">60</td><td class="num">$0.35</td><td><span class="st" style="background:#F3F0EE;color:#4E4945">Not started</span></td><td>Smooth cover</td><td>2026-10-23 4:00 PM</td></tr><tr class=new><td class="num">713</td><td>Table Tents</td><td>Saltwater Grill</td><td>4x6</td><td class="num"><span class="ic"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">1
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></span>100</td><td class="num"><span class="ic"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">2
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></span>$0.35</td><td><span class="st" style="background:#F3F0EE;color:#4E4945">Not started</span></td><td>Smooth cover</td><td><span class="ic"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">3
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></span>2026-10-26 4:00 PM</td></tr></table></div>
+<div class="caps"><div><div class="cn"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">1
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></div>Quantity: 60 + 40 combined</div><div><div class="cn"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">2
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></div>Cost per: from Print Prices, Table Tents row</div><div><div class="cn"><div style="position:absolute;left:0px;top:0px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#3B4F8F">3
+<svg class="mark" style="left:-3px;top:-3px" width="44" height="44" viewBox="0 0 44 44"><path d="M 25 4.5 C 13 3.2, 4.2 10.5, 4.8 22.5 C 5.4 33.5, 14 40, 23.5 39.4 C 33.5 38.8, 40 31.5, 39.5 21 C 39 11, 31.5 4.8, 20.5 6.2"/></svg></div></div>Promised: date only, so 4:00 PM, never midnight</div></div>
+
+<div class="foot"><span>Sample data. Fictional shop.</span><span class="me"><img src="berry-icon-light.svg" alt="">Michael Berry</span></div>
+</div></body></html>
