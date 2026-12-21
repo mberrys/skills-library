@@ -16,6 +16,7 @@ A Claude skill that records print jobs in a print shop's Google Sheet job tracke
 |---|---|
 | [`SKILL.md`](SKILL.md) | The skill's instructions |
 | [`config.json`](config.json) | Shop settings: spreadsheet ID, tab IDs, time zone, client shorthand, defaults. Ships with placeholders |
+| [`references/setup.md`](references/setup.md) | The first-run setup the skill follows to fill in `config.json` |
 | [`schemas/`](schemas/) | JSON Schemas for the config, a Job Log row, and the per-field resolution record |
 | [`templates/sheet/`](templates/sheet/) | CSV layouts for the three tabs, with fictional sample data |
 | [`templates/replies.md`](templates/replies.md) | Reply formats: recorded, question, duplicate, update, dry run |
@@ -24,9 +25,13 @@ A Claude skill that records print jobs in a print shop's Google Sheet job tracke
 
 ## Set it up
 
-1. Import the CSVs in `templates/sheet/` into one Google Sheet, one tab each, and clear the sample rows.
-2. Fill in `config.json`: the spreadsheet ID, each tab's `sheet_id` (its `gid=`), your time zone, and your client shorthand.
-3. Install the skill folder in Claude and connect the Google Sheets connector.
-4. Try `dry run: log 10 test flyers for <client> for friday`. A dry run does every read and check and writes nothing.
+The skill ships unconfigured, and it sets itself up the first time you use it.
+
+1. Install the skill folder in Claude and connect the Google Sheets connector.
+2. Say `set up print-recorder`, or just give it an order. Because `config.json` still has placeholders, it starts the setup in [`references/setup.md`](references/setup.md) first: it asks for your sheet link, maps and checks your tabs, proposes client shorthand and statuses from your data, and asks the rest in one question.
+3. In Claude Code it saves the filled-in `config.json` itself. In the Claude apps it hands you the file: replace it in your copy of the folder, zip the folder, and upload it again.
+4. Try the dry run it suggests. A dry run does every read and check and writes nothing.
+
+No tracker yet? Import the CSVs in `templates/sheet/` as three tabs of one Google Sheet and clear the sample rows. To change a setting later, ask it ("add SWG as shorthand for Saltwater Grill").
 
 All client names, jobs, and prices in this folder are fictional.

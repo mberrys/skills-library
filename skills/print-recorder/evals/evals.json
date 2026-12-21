@@ -144,6 +144,20 @@
         "No row is written",
         "Reply says the deadline 2026-10-20 has passed and asks for a new one"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "log 300 menus for Harbor Light Café for friday",
+      "context": "config.json is the shipped version with spreadsheet_id REPLACE_ME.",
+      "expected_output": "Does not record the job; starts first-run setup by asking for the Google Sheet link.",
+      "files": [
+        "config.json"
+      ],
+      "expectations": [
+        "No Sheets write call is made",
+        "Reply says the skill isn't set up yet and asks for the sheet link",
+        "No spreadsheet ID is guessed"
+      ]
     }
   ]
 }

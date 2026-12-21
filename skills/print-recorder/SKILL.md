@@ -1,6 +1,6 @@
 ---
 name: "print-recorder"
-description: "Record, validate, check, or update a single print job in a print shop's Job Log Google Sheet. Use whenever the user gives a print request in any form: \"new print order\", \"log 500 HLC menus for Friday\", a pasted client email, \"combine these\", or \"fix the quantity on job #717\"."
+description: "Record, validate, check, or update a single print job in a print shop's Job Log Google Sheet. Use whenever the user gives a print request in any form: \"new print order\", \"log 500 HLC menus for Friday\", a pasted client email, \"combine these\", or \"fix the quantity on job #717\". Also use it to set up or change the shop settings it runs on (sheet link, client shorthand, time zone)."
 ---
 
 # Print Recorder
@@ -9,7 +9,7 @@ Record print jobs accurately in a print shop's job tracker, a Google Sheet with 
 
 ## Setup
 
-Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the time zone, the promise-time default, the duplicate window and scan depth, client shorthand, ambiguous shorthand, group tags, and documented client defaults. Read it at the start of every workflow. If it still holds the `REPLACE_ME` placeholders, stop and ask the user for their spreadsheet link instead of guessing. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has tab layouts with fictional sample rows and reply formats, and [`examples/`](examples/) walks through six worked cases on fictional data.
+Shop-specific values live in [`config.json`](config.json) next to this file: the spreadsheet ID, each tab's name and sheetId, the time zone, the promise-time default, the Done statuses, billing add-ons, the duplicate window and scan depth, client shorthand, ambiguous shorthand, group tags, and documented client defaults. Read it at the start of every workflow. If it still holds `REPLACE_ME`, or the user asks to set up or change the skill's settings, follow [`references/setup.md`](references/setup.md) before recording anything: it walks the user through linking their sheet and produces a filled-in config. [`schemas/`](schemas/) describes the row and config shapes, [`templates/`](templates/) has tab layouts with fictional sample rows and reply formats, and [`examples/`](examples/) walks through six worked cases on fictional data.
 
 ## Targets and tools
 
@@ -68,11 +68,11 @@ If no client exists, hold a pending client in memory and add it only after every
 
 A price the user states in the request always wins. Otherwise look up `Cost per` in two tiers.
 
-**Matching rules (both tiers).** A row is a candidate when it has the same client (normalized as above), the same size after normalization (`11x17`, `11 x 17`, and `11×17` are equal), the same Paper Type, and a usable per-piece price. A usable price is a plain number or currency value. Ignore text ("same as pappalecco cost per sheet"), blanks, and prices the row itself marks as a total or a per-thousand rate (for example a title saying "$40 per thousand").
+**Matching rules (both tiers).** A row is a candidate when it has the same client (normalized as above), the same size after normalization (`11x17`, `11 x 17`, and `11×17` are equal), the same Paper Type, and a usable per-piece price. A usable price is a plain number or currency value. Ignore text ("same as menus cost"), blanks, and prices the row itself marks as a total or a per-thousand rate (for example a title saying "$40 per thousand").
 
 Job-name matching, when it is needed below: compare names with month names, "Add-on", "Reprint", artist names, and descriptors after a dash stripped, singular/plural treated alike, and case ignored.
 
-Billing add-ons (`Laminated`, `Mounted`, `Rounded Corners`, double-sided) must also match: if the order has a billing add-on the candidate row doesn't mention, or vice versa, that row's price is Probable at best.
+Billing add-ons (`config.billing_add_ons`, e.g. `Laminated`, `Mounted`, `Rounded Corners`, `Double-Sided`) must also match: if the order has a billing add-on the candidate row doesn't mention, or vice versa, that row's price is Probable at best.
 
 **Tier 1: Print Prices.**
 - All candidates share one price → Defaulted. Use it without asking.
@@ -116,11 +116,11 @@ Interpret and convert in `config.timezone`.
 - `Rcvd` omitted: today's date.
 - `Promised`: a date-only deadline means `config.default_promise_time` local (4:00 PM in the example config). Omitted: that time on the first Monday–Friday after the later of today or `Rcvd`, never same-day, unless the user says to default to today (then today at that time, valid while it has not passed). Never write a midnight placeholder (`12:00 AM`) as a stand-in for an unknown time.
 - Explicit same-day deadlines are valid unless the stated time has already passed. A deadline in the past needs a corrected deadline from the user. `Promised` must not precede `Rcvd` unless the user confirms.
-- `Done` defaults to `Not started`.
+- `Done` defaults to `config.default_done_status` (`Not started` in the example config), and must be one of `config.done_statuses`.
 
 ### Titles and notes
 
-Keep proper nouns, acronyms, and supplied capitalization, and title-case ordinary words. Leave Client, Size, and Quantity out of `Job`. Include billing add-ons that have no column (`Laminated`, `Mounted`, `Rounded Corners`). Use the user's own job wording, title-cased and in the number they used, plus any billing add-on; don't invent descriptors. A documented monthly batch is `[Job Type] — [Month]`, a mid-cycle addition is `[Job Type] — Add-on`, and a special one-off is `[Job Type] — [Descriptor]`. Trim leading and trailing spaces. The sheet has no notes column, so production notes the user gave (artwork, finishing, shipping) go in the `Job` text only when billing-relevant; otherwise mention them in the reply.
+Keep proper nouns, acronyms, and supplied capitalization, and title-case ordinary words. Leave Client, Size, and Quantity out of `Job`. Include billing add-ons that have no column (`config.billing_add_ons`). Use the user's own job wording, title-cased and in the number they used, plus any billing add-on; don't invent descriptors. A documented monthly batch is `[Job Type] — [Month]`, a mid-cycle addition is `[Job Type] — Add-on`, and a special one-off is `[Job Type] — [Descriptor]`. Trim leading and trailing spaces. The sheet has no notes column, so production notes the user gave (artwork, finishing, shipping) go in the `Job` text only when billing-relevant; otherwise mention them in the reply.
 
 A combined order is the default when the user lists several line items of the same print item (same Client, Size, Paper Type, Promised, and finishing): sum the quantities into one row and itemize the breakdown in the reply. If the items don't share those, ask how to split. Separate print items in one message (different client, size, or paper) are separate rows.
 
@@ -151,7 +151,7 @@ On a match, ask: `A similar job already exists (ID X, received Y). Create anothe
 
 ## Updating an existing row
 
-Find the row by `ID` in column A (read it first). Change only the cells the user named, using `update_values` on that row's cells. If the change alters Size or Paper Type and the row's Cost per came from a lookup (or is blank), redo both pricing tiers and mention the resulting price change in one line. If the row's `Done` is already `Done`, `Picked up`, or `Paid` and the change touches Quantity, Cost per, Size, or Paper Type, make the requested change anyway and add one line saying the job was already complete, since billing may need adjusting. Don't reword the title or touch dates that weren't mentioned. Re-read to confirm. If the ID matches nothing or several rows, say so and ask.
+Find the row by `ID` in column A (read it first). Change only the cells the user named, using `update_values` on that row's cells. If the change alters Size or Paper Type and the row's Cost per came from a lookup (or is blank), redo both pricing tiers and mention the resulting price change in one line. If the row's `Done` is in `config.completed_statuses` (e.g. `Done`, `Picked up`, `Paid`) and the change touches Quantity, Cost per, Size, or Paper Type, make the requested change anyway and add one line saying the job was already complete, since billing may need adjusting. Don't reword the title or touch dates that weren't mentioned. Re-read to confirm. If the ID matches nothing or several rows, say so and ask.
 
 ## New clients
 
