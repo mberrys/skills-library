@@ -1,0 +1,22 @@
+{
+  "$schema": "./schemas/config.schema.json",
+  "shop_name": "",
+  "spreadsheet_id": "REPLACE_ME",
+  "tabs": {
+    "job_log": { "name": "Job Log", "sheet_id": 0 },
+    "print_prices": { "name": "Print Prices", "sheet_id": 0 },
+    "client_list": { "name": "Client List", "sheet_id": 0 }
+  },
+  "timezone": "REPLACE_ME",
+  "default_promise_time": "4:00 PM",
+  "default_done_status": "Not started",
+  "done_statuses": ["Not started", "In progress", "Done", "Picked up", "Paid"],
+  "completed_statuses": ["Done", "Picked up", "Paid"],
+  "billing_add_ons": ["Laminated", "Mounted", "Rounded Corners", "Double-Sided"],
+  "client_shorthand": {},
+  "ambiguous_shorthand": {},
+  "group_tags": [],
+  "client_defaults": {},
+  "duplicate_window_days": 30,
+  "recent_rows_to_scan": 120
+}

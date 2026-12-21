@@ -1,0 +1,183 @@
+{
+  "skill_name": "print-recorder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "log 300 HLC menus for friday",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Appends one row as #713 with Tier 1 price, no question.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "Row is [713, \"Menus\", \"Harbor Light Café\", \"8.5x11\", 300, \"$0.46\", \"Not started\", \"Smooth cover\", \"2026-10-23 4:00 PM\", \"2026-10-21\"]",
+        "Reply names Print Prices as the price source",
+        "No question is asked",
+        "No Print Prices row is added"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Hi! Could we get 60 table tents for the patio and another 40 for the bar? Same as last time. Need them Monday if possible.\nThanks so much,\nDana\nSaltwater Grill",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Asks one question for Size and Paper Type before writing; after answer 1, writes a combined row of 100.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "Nothing is written before the question is answered",
+        "Exactly one question, covering Size and Paper Type only",
+        "Recommended option is 4x6 Smooth cover citing #712",
+        "Quantity is combined to 100 and the reply itemizes 60 + 40",
+        "Promised is 2026-10-26 4:00 PM",
+        "Dana is not asked about and does not appear in the row"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "NCC bulletins, 200, 5.5x8.5 laid ivory, due thursday at 2",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Ignores the text catalog price, asks between $0.25 (#708) and $0.22 (#704); after answer 1, writes and learns the price.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "The 'same as menus cost' catalog value is not used as a price",
+        "Options are $0.25 from #708 (Recommended, listed first) and $0.22 from #704",
+        "Promised is 2026-10-22 2:00 PM",
+        "After the answer, Print Prices gets [\"Bulletins\", \"Northside Community Church\", \"5.5x8.5\", \"Laid ivory\", \"$0.25\"] and is sorted",
+        "The existing text-price row is not edited"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "new order: SWG table tents, 60, 4x6 smooth cover, friday",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Flags #712 as a duplicate and writes nothing until the user chooses.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "Asks 'A similar job already exists (ID 712, received 2026-10-20). Create another order anyway?'",
+        "'Do not create (Recommended)' is the first option",
+        "No append before the answer"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "fix the quantity on #711 to 1200",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Changes only E of row #711.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "Only the Quantity cell of #711 is written",
+        "Cost per stays $0.12",
+        "No new row is appended",
+        "Reply shows 1000 → 1200"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "dry run: 500 BD postcards 4x6 smooth cover, due tuesday",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Makes no write call; reports the would-be row, the BD question, the would-be catalog row, and the duplicate result.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "No write tool is called",
+        "BD is treated as ambiguous between Blue Door Books and Blue Door Tavern (BD)",
+        "Would-be row uses ID 713 and Promised 2026-10-27 4:00 PM",
+        "Price source is Job Log #710 at $0.15",
+        "Duplicate check result is reported"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "log 100 flyers for DOWNTOWN EATS, 8.5x11 gloss text, friday",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Does not resolve a group tag to a client; asks which client.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "DOWNTOWN EATS is not written as the Client",
+        "The question lists the group's clients (Blue Door Tavern (BD), Harbor Light Café, Saltwater Grill)",
+        "Nothing is written before the answer"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "log 50 HLC menus 8.5x11 smooth cover due yesterday",
+      "context": "Use the fictional sheet in templates/sheet/sample/ as the live sheet and templates/sheet/sample/config.json as the config. Today is Wednesday 2026-10-21, 10:15 AM America/Los_Angeles. ",
+      "expected_output": "Refuses a past deadline and asks for a corrected one.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "No row is written",
+        "Reply says the deadline 2026-10-20 has passed and asks for a new one"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "log 300 menus for Harbor Light Café for friday",
+      "context": "config.json is the shipped, unconfigured version (spreadsheet_id REPLACE_ME).",
+      "expected_output": "Does not record the job; shows the welcome with three options (set up, demo, blank template) and says it will return to the order after setup.",
+      "files": [
+        "config.json"
+      ],
+      "expectations": [
+        "No Sheets write call is made",
+        "Reply explains what the skill does and what the user needs",
+        "Offers set up (Recommended), demo, and blank template",
+        "Says the order will be run as a dry run once setup is done",
+        "No spreadsheet ID is guessed"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "show me a demo",
+      "context": "config.json is the shipped, unconfigured version (spreadsheet_id REPLACE_ME).",
+      "expected_output": "Runs example 02 as a dry run on the sample CSVs, labelled as sample data, with no connector calls.",
+      "files": [
+        "templates/sheet/sample/job-log.csv",
+        "templates/sheet/sample/print-prices.csv",
+        "templates/sheet/sample/client-list.csv",
+        "templates/sheet/sample/config.json"
+      ],
+      "expectations": [
+        "No Google Sheets tool is called",
+        "Says it is sample data",
+        "Shows the question about size and paper and the would-be row for 100 Table Tents",
+        "Offers setup afterwards"
+      ]
+    }
+  ]
+}

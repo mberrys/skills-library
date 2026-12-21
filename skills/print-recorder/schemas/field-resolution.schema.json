@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "print-recorder/field-resolution.schema.json",
+  "title": "Parsed request with per-field state",
+  "description": "Workflow step 3: every field carries a value, where it came from, and a state. Only Probable and Missing fields go into the consolidated question.",
+  "type": "object",
+  "required": ["fields"],
+  "properties": {
+    "fields": {
+      "type": "object",
+      "propertyNames": { "enum": ["Job", "Client", "Size", "Quantity", "Cost per", "Done", "Paper Type", "Promised", "Rcvd"] },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["state"],
+        "properties": {
+          "value": {},
+          "source": { "type": "string", "description": "e.g. 'user', 'config.client_shorthand', 'Print Prices row 4', 'Job Log #708', 'system default'." },
+          "state": { "enum": ["Explicit", "Defaulted", "Probable", "Missing"] },
+          "options": { "type": "array", "items": { "type": "object", "properties": { "value": {}, "source": { "type": "string" }, "recommended": { "type": "boolean" } } } }
+        }
+      }
+    },
+    "add_ons": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "array", "items": { "type": "string" }, "description": "Production details with no column; mentioned in the reply." },
+    "line_items": { "type": "array", "items": { "type": "object", "properties": { "label": { "type": "string" }, "quantity": { "type": "integer" } } }, "description": "Breakdown when quantities were combined." }
+  }
+}

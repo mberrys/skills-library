@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "print-recorder/job-row.schema.json",
+  "title": "Job Log row, as sent to append_values",
+  "description": "One row of the Job Log, columns A to J in order. Build it as this object, check it, then send the values in column order.",
+  "type": "object",
+  "required": ["ID", "Job", "Client", "Size", "Quantity", "Cost per", "Done", "Paper Type", "Promised", "Rcvd"],
+  "properties": {
+    "ID": { "type": "integer", "minimum": 1, "description": "A. Highest ID in column A plus 1. Sent as a number." },
+    "Job": { "type": "string", "minLength": 1, "description": "B. Title-cased job wording plus billing add-ons. No client, size or quantity." },
+    "Client": { "type": "string", "minLength": 1, "description": "C. Display name exactly as stored in the Client List." },
+    "Size": { "type": "string", "pattern": "^\\S+$", "description": "D. Normalized, e.g. 8.5x11, 11x17, 4x6. No spaces, lowercase x." },
+    "Quantity": { "type": "integer", "minimum": 1, "description": "E. Sent as a number." },
+    "Cost per": { "type": "string", "pattern": "^(\\$\\d+(\\.\\d{2})?)?$", "description": "F. \"$0.46\", or \"\" when no price applied." },
+    "Done": { "type": "string", "description": "G. One of config.done_statuses. New rows default to config.default_done_status." },
+    "Paper Type": { "type": "string", "minLength": 1, "description": "H. Exact string already used in the log." },
+    "Promised": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2} (1[0-2]|[1-9]):[0-5]\\d (AM|PM)$", "description": "I. Local date and time. Never a 12:00 AM placeholder." },
+    "Rcvd": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "J. Local date." }
+  },
+  "additionalProperties": false
+}
