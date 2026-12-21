@@ -1,6 +1,13 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/berry-glyph-dark.svg">
+    <img src="docs/images/berry-glyph-light.svg" alt="" width="40" height="40">
+  </picture>
+</p>
+
 # skills-library
 
-Claude skills I wrote. A skill is a folder of instructions and reference files that Claude loads to do one job the same way every time. Each skill here lives in `skills/<name>/`, with its `SKILL.md` plus the config, schemas, templates, worked examples and tests it needs.
+Claude skills by [Michael Berry](https://mberry.me), written for real operations work. A skill is a folder of instructions and reference files that Claude loads to do one job the same way every time. Each skill here lives in `skills/<name>/`, with its `SKILL.md` plus the config, schemas, templates, worked examples and tests it needs.
 
 | Skill | What it does |
 |---|---|
